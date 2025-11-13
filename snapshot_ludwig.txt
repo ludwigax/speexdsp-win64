@@ -1,0 +1,9 @@
+• Build Steps Taken
+
+  - Added a new top-level CMakeLists.txt that lists the existing DSP sources, generates include/speex/
+    speexdsp_config_types.h from the .in template, sets MSVC flags/exports, and exposes install targets.
+  - Updated .gitignore to exclude the build/ directory so the generated files don’t pollute version control.
+  - Ran cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DSPX_BUILD_STATIC=OFF -DSPX_BUILD_SHARED=ON to configure
+    a 64‑bit MSVC solution using the new CMake file.
+  - Built the Release configuration with cmake --build build --config Release, producing speexdsp.dll/.lib/.exp in
+    build/Release/ along with the generated headers under build/generated/include/.
